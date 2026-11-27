@@ -1261,3 +1261,230 @@ textarea.ctaInput {
   min-width: 0;
   max-width: 100%;
 }
+/* ============ MISSION & VALUES ============ */
+.missionSection {
+  padding: 140px 24px;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .missionSection {
+    padding: 160px 48px;
+  }
+}
+
+.missionSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 1000px;
+  background: radial-gradient(circle, rgba(255, 90, 0, 0.06) 0%, rgba(5, 5, 5, 0) 60%);
+  pointer-events: none;
+}
+
+.missionContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.missionLabel {
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+  display: block;
+  text-align: center;
+}
+
+.missionText {
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.missionText .highlight {
+  background: linear-gradient(135deg, var(--brand) 0%, #FF8A50 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+.missionQuote {
+  position: relative;
+  padding: 40px;
+  border-left: 4px solid var(--brand);
+  background: rgba(255, 90, 0, 0.04);
+  border-radius: 0 24px 24px 0;
+  margin-bottom: 80px;
+}
+
+@media (min-width: 768px) {
+  .missionQuote {
+    padding: 48px 64px;
+  }
+}
+
+.missionQuoteIcon {
+  position: absolute;
+  top: -20px;
+  left: 40px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px -10px rgba(255, 90, 0, 0.5);
+}
+
+.missionQuoteText {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.valuesHeader {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.valuesTitle {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.valuesSubtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .valuesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+
+.valueCard {
+  position: relative;
+  padding: 48px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 32px;
+  text-align: center;
+  transition:
+    transform 0.7s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.5s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  overflow: hidden;
+}
+
+.valueCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    400px circle at 50% 0%,
+    rgba(255, 90, 0, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+}
+
+.valueCard:hover::before {
+  opacity: 1;
+}
+
+.valueCard:hover {
+  transform: translateY(-12px);
+  border-color: rgba(255, 90, 0, 0.5);
+  box-shadow:
+    0 30px 60px -30px rgba(255, 90, 0, 0.3),
+    0 0 0 1px rgba(255, 90, 0, 0.15);
+}
+
+.valueNumber {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+.valueIconWrap {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(255, 90, 0, 0.15) 0%, rgba(255, 90, 0, 0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  color: var(--brand);
+  transition:
+    transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    background 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.valueCard:hover .valueIconWrap {
+  transform: scale(1.1) rotate(-5deg);
+  background: linear-gradient(135deg, var(--brand) 0%, #FF8A50 100%);
+  color: white;
+}
+
+.valueTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+  transition: color 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.valueCard:hover .valueTitle {
+  color: var(--brand);
+}
+
+.valueDesc {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}

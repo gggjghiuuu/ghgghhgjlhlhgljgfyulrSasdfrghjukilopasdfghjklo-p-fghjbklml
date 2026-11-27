@@ -3,7 +3,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Clock, Phone, Zap, Layout, Search, Settings, Wrench, ShieldCheck,
   Paintbrush, Wind, Thermometer, Sofa, CheckCircle2, FileText,
-  Camera, HardDrive, Send, FolderOpen, ExternalLink
+  Camera, HardDrive, Send, FolderOpen, ExternalLink,
+  Scale, Heart, Users, Quote
 } from 'lucide-react';
 import styles from './App.module.css';
 
@@ -22,7 +23,26 @@ const staggerContainer = {
     transition: { staggerChildren: 0.1, delayChildren: 0.2 }
   }
 };
-
+const values = [
+  {
+    number: '01',
+    icon: Scale,
+    title: 'Порядочность',
+    desc: 'Говорим честно, не навязываем лишнего. Работаем так, чтобы клиенты возвращались и рекомендовали нас.'
+  },
+  {
+    number: '02',
+    icon: Heart,
+    title: 'Забота о клиенте',
+    desc: 'Подбираем оптимальное решение под задачи и бюджет. Думаем о вашем бизнесе как о своём.'
+  },
+  {
+    number: '03',
+    icon: Users,
+    title: 'Командная работа',
+    desc: 'Вместе достигаем результата. Объединяем сильных специалистов для решения самых сложных задач.'
+  }
+];
 const services = [
   {
     id: 1,
@@ -465,7 +485,82 @@ export default function App() {
           })}
         </motion.div>
       </section>
+      {/* --- MISSION & VALUES --- */}
+<section className={styles.missionSection}>
+  <div className={styles.missionContent}>
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-100px" }}
+      variants={staggerContainer}
+    >
+      <motion.span variants={fadeInUp} className={styles.missionLabel}>
+        Наша миссия
+      </motion.span>
 
+      <motion.h2 variants={fadeInUp} className={styles.missionText}>
+        Мы помогаем клиентам <span className={styles.highlight}>стабильно работать и развиваться</span>.
+        Для этого объединяем сильных специалистов, создаём полезные проекты и строим отношения на доверии и взаимном уважении.
+      </motion.h2>
+    </motion.div>
+
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.3 }}
+      className={styles.missionQuote}
+    >
+      <div className={styles.missionQuoteIcon}>
+        <Quote size={24} />
+      </div>
+      <p className={styles.missionQuoteText}>
+        Мы не просто ремонтируем оборудование — мы строим долгосрочные партнёрские отношения,
+        основанные на честности, прозрачности и взаимном уважении. Каждое обращение для нас — это возможность сделать вашу кухню лучше.
+      </p>
+    </motion.div>
+
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-50px" }}
+      variants={staggerContainer}
+    >
+      <motion.div variants={fadeInUp} className={styles.valuesHeader}>
+        <h3 className={styles.valuesTitle}>Наши ценности</h3>
+        <p className={styles.valuesSubtitle}>
+          Три принципа, которые лежат в основе каждого нашего решения
+        </p>
+      </motion.div>
+
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        variants={staggerContainer}
+        className={styles.valuesGrid}
+      >
+        {values.map((value, index) => {
+          const Icon = value.icon;
+          return (
+            <motion.div
+              key={index}
+              variants={fadeInUp}
+              className={styles.valueCard}
+            >
+              <div className={styles.valueNumber}>{value.number}</div>
+              <div className={styles.valueIconWrap}>
+                <Icon size={36} strokeWidth={1.8} />
+              </div>
+              <h3 className={styles.valueTitle}>{value.title}</h3>
+              <p className={styles.valueDesc}>{value.desc}</p>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+    </motion.div>
+  </div>
+</section>
       {/* --- SERVICES --- */}
       <section id="services" className={styles.servicesSection}>
         <motion.div
